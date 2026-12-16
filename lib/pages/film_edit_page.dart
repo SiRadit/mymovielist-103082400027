@@ -21,7 +21,7 @@ class FilmEditPage extends StatelessWidget {
           film: film,
           labelSimpan: 'PERBARUI',
           onSimpan: (baru) async {
-            Get.find<FilmController>().updateFilm(baru);
+            await Get.find<FilmController>().updateFilm(baru);
             await kembali();
             notif('Diperbarui', '${baru.judul} diperbarui', Colors.blue);
           },

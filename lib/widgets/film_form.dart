@@ -61,6 +61,9 @@ class _FilmFormState extends State<FilmForm> {
         tglTonton: tanggal.value,
         catatan: catatan.text.trim(),
         posterPath: widget.film?.posterPath,
+        alamat: widget.film?.alamat,
+        lat: widget.film?.lat,
+        lng: widget.film?.lng,
       ),
     );
   }

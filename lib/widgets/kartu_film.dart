@@ -18,7 +18,12 @@ class PosterFilm extends StatelessWidget {
         child: Center(child: Icon(Icons.movie, size: 40)),
       );
     }
-    return Image.file(File(path!), fit: BoxFit.cover);
+    return Image.file(
+      File(path!),
+      fit: BoxFit.cover,
+      // File foto bisa hilang (cache dibersihkan sistem): tampilkan ikon.
+      errorBuilder: (_, _, _) => const Icon(Icons.broken_image),
+    );
   }
 }
 
@@ -29,9 +34,11 @@ class KartuFilm extends StatelessWidget {
     this.onTap,
     this.onLongPress,
     this.onDoubleTap,
+    this.onEdit,
+    this.onDelete,
   });
   final Film film;
-  final VoidCallback? onTap, onLongPress, onDoubleTap;
+  final VoidCallback? onTap, onLongPress, onDoubleTap, onEdit, onDelete;
 
   @override
   Widget build(BuildContext context) {
@@ -47,6 +54,13 @@ class KartuFilm extends StatelessWidget {
           ),
           title: Text(film.judul, maxLines: 1, overflow: TextOverflow.ellipsis),
           subtitle: Text('${film.genre} • ⭐ ${film.rating}'),
+          trailing: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              IconButton(onPressed: onEdit, icon: const Icon(Icons.edit)),
+              IconButton(onPressed: onDelete, icon: const Icon(Icons.delete)),
+            ],
+          ),
         ),
       ),
     );

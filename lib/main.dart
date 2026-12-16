@@ -6,6 +6,8 @@ import 'controllers/film_controller.dart';
 import 'pages/home_page.dart';
 
 void main() {
+  // Wajib sebelum memakai plugin (sqflite) di luar widget.
+  WidgetsFlutterBinding.ensureInitialized();
   // Get.put = dependency injection: satu controller untuk semua halaman.
   Get.put(FilmController());
   // GetMaterialApp wajib agar Get.to, Get.snackbar, Get.dialog bisa dipakai.

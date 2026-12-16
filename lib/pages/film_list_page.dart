@@ -25,7 +25,7 @@ class FilmListPage extends StatelessWidget {
             child: FilmForm(
               labelSimpan: 'SIMPAN',
               onSimpan: (film) async {
-                c.tambahFilm(film);
+                await c.tambahFilm(film);
                 await kembali(); // tutup dialog dulu, baru notifikasi
                 notif('Berhasil', '${film.judul} ditambahkan', Colors.green);
               },
@@ -33,6 +33,38 @@ class FilmListPage extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+
+  /// Tombol Edit: form yang sama dengan tambah, tampil di bottom sheet.
+  void sheetEdit(Film film) {
+    final c = Get.find<FilmController>();
+    Get.bottomSheet(
+      // Builder agar padding mengikuti tinggi keyboard.
+      Builder(
+        builder: (ctx) => Material(
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(
+              16,
+              16,
+              16,
+              MediaQuery.of(ctx).viewInsets.bottom + 16,
+            ),
+            child: SingleChildScrollView(
+              child: FilmForm(
+                film: film, // form terisi data lama
+                labelSimpan: 'PERBARUI',
+                onSimpan: (baru) async {
+                  await c.updateFilm(baru);
+                  await kembali();
+                  notif('Diperbarui', '${baru.judul} diperbarui', Colors.blue);
+                },
+              ),
+            ),
+          ),
+        ),
+      ),
+      isScrollControlled: true,
     );
   }
 
@@ -44,7 +76,7 @@ class FilmListPage extends StatelessWidget {
           const TextButton(onPressed: kembali, child: Text('BATAL')),
           TextButton(
             onPressed: () async {
-              Get.find<FilmController>().hapusFilm(film.id);
+              await Get.find<FilmController>().hapusFilm(film.id);
               await kembali();
               notif('Dihapus', '${film.judul} dihapus', Colors.orange);
             },
@@ -76,6 +108,8 @@ class FilmListPage extends StatelessWidget {
                   onTap: () => Get.to(() => FilmDetailPage(id: film[i].id)),
                   onLongPress: () => Get.to(() => FilmEditPage(film: film[i])),
                   onDoubleTap: () => dialogHapus(film[i]),
+                  onEdit: () => sheetEdit(film[i]),
+                  onDelete: () => dialogHapus(film[i]),
                 ),
               );
             }),
